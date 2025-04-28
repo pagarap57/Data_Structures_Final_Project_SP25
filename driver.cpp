@@ -163,7 +163,7 @@ int main(int argc, char* argv[])
                 {
                     if(character->pq.isEmpty())
                     {
-                        cout <<"Character has no items to print" << endl;
+                        cout << "Character has no items to print" << endl;
                     }else{
                         character->pq.print();
                     }

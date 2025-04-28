@@ -13,7 +13,6 @@ node* HashTable::createNode(string charName, node* nextNode)
 	node* newNode = new node;
     newNode->characterName = charName;
     newNode->next = nextNode;
-    newNode->pq = PriorityQ(50); 
     return newNode;
 }
 
@@ -28,13 +27,16 @@ HashTable::~HashTable()
 			delete temp;
 			temp = next;
 		}
+		table[i] = nullptr;
 	}
+	delete [] table; 
 }
 
 HashTable::HashTable(int bsize)
 {
 	// TODO
 	tableSize = bsize;
+	numCollision = 0; 
 	table = new node*[tableSize];
 
 	for(int i = 0; i < tableSize; i++)

@@ -20,6 +20,12 @@ PriorityQ::PriorityQ()
 	heapArr = new ItemInfo[capacity];
 	currentSize = 0;
 }
+
+PriorityQ::~PriorityQ()
+{
+	delete [] heapArr;
+}
+
 PriorityQ::PriorityQ(int capacity)
 { 
 	// TODO
@@ -85,14 +91,16 @@ void PriorityQ::heapify(int i)
 void PriorityQ::insertElement(ItemInfo item)
 {
 	// TODO
-	heapArr[currentSize] = item;
-
-	while ((heapArr[parent(currentSize)].damage < heapArr[currentSize].damage)&& currentSize != 0)
+	if (currentSize < capacity) 
 	{
-		swap(heapArr[parent(currentSize)],heapArr[currentSize]);
-		currentSize = parent(currentSize);
-	}
-	currentSize++;
+        heapArr[currentSize] = item;
+        int index = currentSize;
+        currentSize++;
+        while (index > 0 && heapArr[parent(index)].damage < heapArr[index].damage) {
+            swap(&heapArr[parent(index)], &heapArr[index]);
+            index = parent(index);
+        }
+    }
 }
 
 /*

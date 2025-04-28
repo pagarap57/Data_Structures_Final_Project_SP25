@@ -26,6 +26,7 @@ class PriorityQ
 
 public:
       PriorityQ();
+      ~PriorityQ();
       PriorityQ(int capacity);
       int parent(int index);
       int leftChild(int index);
