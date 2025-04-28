@@ -124,4 +124,70 @@ void EnemyGraph::buildGraphFromFile(string fname)
  */
 int EnemyGraph::findEasiestPath(HashTable ht) {
 	//TODO
+    Vertex* start = searchVertex("start");
+    Vertex* end = searchVertex("end");
+
+    if (!start || !end) 
+    {
+        cout << "Start or End vertex not found!" << endl;
+        return -1;
+    }
+    for (auto &pair : vertices) 
+    {
+        pair.second->distance = INT_MAX;
+        pair.second->solved = false;
+    }
+
+    start->distance = 0;
+
+    Vertex* current = start;
+
+    while (current != nullptr) 
+    {
+        current->solved = true;
+
+        for (auto &neighbor : current->adjacent) 
+        {
+            if (!neighbor.v->solved) 
+            {
+                node* enemy = ht.searchCharacter(neighbor.enemy_id);
+                int weight;
+                if (enemy == nullptr || enemy->pq.isEmpty())
+                {
+                    weight = INT_MAX;
+                }else{
+                    weight = enemy->pq.peek()->damage;
+                }
+
+                if (weight == INT_MAX)
+                {
+                    continue; 
+                } 
+
+                if (current->distance + weight < neighbor.v->distance)
+                {
+                    neighbor.v->distance = current->distance + weight;
+                }
+            }
+        }
+        Vertex* next = nullptr;
+        int minDist = INT_MAX;
+        for (auto &pair : vertices) 
+        {
+            if (!pair.second->solved && pair.second->distance < minDist) 
+            {
+                next = pair.second;
+                minDist = pair.second->distance;
+            }
+        }
+        current = next;
+    }
+
+    if (end->distance == INT_MAX) 
+    {
+        cout << "No path to end found." << endl;
+        return -1;
+    }
+
+    return end->distance;
 }
