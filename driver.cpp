@@ -51,24 +51,134 @@ int main(int argc, char* argv[])
         {
             case 1:{ // bulk build (should only build on first call)
 				// TODO
+                if(built == false)
+                {
+                    ht.buildBulk(fname);
+                    built = true;
+                }else{
+                    cout<< "Already built." <<endl;
+                }
+                break;
             }
             case 2:{ // Insert new items from console
 				// TODO
+                cout << "Enter character name: ";
+                string name;
+                getline(cin, name);
+
+                cout << "Enter item name: ";
+                string item;
+                getline(cin, item);
+
+                cout << "Enter item damage: ";
+                string damage;
+                getline(cin, damage);
+
+                cout <<"Enter comment: ";
+                string comment;
+                getline(cin, comment);
+
+                ItemInfo newItem;
+                newItem.characterName = name;
+                newItem.itemName = item;
+                newItem.damage = stoi(damage);
+                newItem.comment = comment;
+
+                ht.insertItem(newItem);
+                break;
             }
             case 3:{ // Peek 
 				//TODO
-			}
-            case 4:{ // Pop
-				// TODO
+                cout << "Enter character name: ";
+                string name;
+                getline(cin, name);
+
+                // Search for the character in the table
+                node *character = ht.searchCharacter(name);
+
+                if (character == nullptr)
+                {
+                    cout << "Character not found." << endl;
+                }
+                else
+                {
+                    if (character->pq.isEmpty())
+                    {
+                        cout << "No items for this character." << endl;
+                    }
+                    else
+                    {
+                        ItemInfo *item = character->pq.peek();
+                        if (item != nullptr)
+                        {
+                            cout << "Item" << item->itemName << " || Damage: " << item->damage << " || Comment: " << item->comment <<endl;
+                        }
+                        else
+                        {
+                            cout << "Error: Could not retrieve the item from the priority queue." << endl;
+                        }
+                    }
+                }
+                break;
             }
-            case 5:{ // Print all items for character
-				// TODO
-			}
+            case 4:
+            {   // Pop
+                // TODO
+                cout << " Enter character name: ";
+                string name;
+                getline(cin, name);
+                node *character = ht.searchCharacter(name);
+                if (character == nullptr)
+                {
+                    cout << "Character not found." << endl;
+                }
+                else
+                {
+                    if (character->pq.isEmpty())
+                    {
+                        cout << "No items for this character" << endl;
+                    }
+                    else
+                    {
+                        character->pq.pop();
+                        cout << "Item has been popped" << endl;
+                    }
+                }
+                break;
+            }
+            case 5:
+            {   // Print all items for character
+                // TODO
+                cout << "Enter character name: ";
+                string name;
+                getline(cin, name);
+
+                node *character = ht.searchCharacter(name);
+
+                if (character == nullptr)
+                {
+                    cout << "Character not found" << endl;
+                }
+                else
+                {
+                    if(character->pq.isEmpty())
+                    {
+                        cout <<"Character has no items to print" << endl;
+                    }else{
+                        character->pq.print();
+                    }
+                }
+                break;
+            }
             case 6: { // Display collisions
 				// TODO
+                cout << "Number of collisions: " <<ht.getNumCollision() << endl;
+                break;
 			}
             case 7: { // Print table
 				// TODO
+                ht.printTable();
+                break;
 			}
 			case 8:{ // Find easiest path through dungeon
 				cout << "Input dungeon(file name): " << endl;
