@@ -26,6 +26,7 @@ class HashTable
     int numCollision;
 public:
     HashTable(int bsize);  // Constructor
+    ~HashTable();
     
     void buildBulk(string fname);
     
